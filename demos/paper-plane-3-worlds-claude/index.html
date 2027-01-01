@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Một nếp gấp, ba thế giới</title>
+<style>
+*{box-sizing:border-box}body{margin:0;min-height:100vh;min-height:100svh;background:radial-gradient(ellipse at 50% 45%,#212039,#0c0e19 78%);color:#fff3d8;display:grid;place-items:center;font:15px/1.4 'Segoe UI',system-ui,sans-serif}main{width:min(93vw,1280px,calc((100svh - 156px)*16/9));margin:24px auto}header{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 0 15px}h1{font:500 clamp(22px,2.35vw,34px)/1.2 Georgia,serif;margin:0;letter-spacing:-.025em}a{display:inline-flex;gap:7px;align-items:center;text-decoration:none;color:#e0dded;font-size:14px;white-space:nowrap;padding:7px 0}a:hover{color:#ffbc87}a:focus-visible{outline:2px solid #ffbc87;outline-offset:4px}img{width:100%;aspect-ratio:16/9;height:auto;display:block;border-radius:12px;box-shadow:0 20px 56px #05031455}ol{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;list-style:none;padding:0;margin:17px 0 0}li{display:flex;align-items:baseline;gap:10px;font-size:clamp(12px,1.1vw,16px);color:#edeaf5;position:relative;padding-top:12px}li:before,li:after{content:'';position:absolute;top:0;left:0;width:100%;height:3px;border-radius:4px;background:var(--ink);opacity:.26}li:after{opacity:1;transform:scaleX(0);transform-origin:left;animation:track 24s linear infinite;animation-delay:var(--wait,0s)}time{font-variant-numeric:tabular-nums;color:var(--ink);font-size:.86em}@keyframes track{0%{transform:scaleX(0)}25%,96%{transform:scaleX(1)}96%{opacity:1}100%{transform:scaleX(1);opacity:0}}@media(max-width:760px){main{width:94vw}ol{grid-template-columns:1fr 1fr;gap:14px 10px}li{font-size:13px;gap:6px}a{font-size:12px}img{border-radius:7px}h1{max-width:70%}}@media(prefers-reduced-motion:reduce){li:after{animation:none}}
+</style>
+</head>
+<body>
+<main>
+<header><h1>Một nếp gấp, ba thế giới</h1><a href="paper-plane-3-worlds.svg">Mở SVG gốc <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M6 3H2v11h11v-4M6 10l8-8M8 2h6v6"/></svg></a></header>
+<img src="paper-plane-3-worlds.svg" width="1280" height="720" alt="Cậu bé phóng máy bay giấy qua những đảo bay, thành phố neon và dải ngân hà. Hoạt hình lặp lại sau 24 giây.">
+<ol aria-label="Các cảnh trong vòng lặp 24 giây">
+<li style="--ink:#ffb77a"><time datetime="PT0S">0:00</time>Đồi hoàng hôn</li>
+<li style="--ink:#85e2ff;--wait:6s"><time datetime="PT6S">0:06</time>Quần đảo bay</li>
+<li style="--ink:#ff8ddc;--wait:12s"><time datetime="PT12S">0:12</time>Thành phố neon</li>
+<li style="--ink:#bfa2ff;--wait:18s"><time datetime="PT18S">0:18</time>Dải ngân hà</li>
+</ol>
+</main>
+</body>
+</html>

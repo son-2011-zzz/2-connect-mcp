@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <title>Một nếp gấp, ba thế giới</title>
+  <style>
+    * { box-sizing: border-box }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      min-height: 100svh;
+      display: grid;
+      place-items: center;
+      background: radial-gradient(ellipse at 50% 20%, #212139 0%, #10111e 50%, #090a12 85%);
+      font: 15px/1.5 "Segoe UI", system-ui, sans-serif;
+      color: #fff9ed;
+    }
+    main { width: min(93%, 1200px, max(660px, (100svh - 190px) * 16 / 9)); padding: 24px 0 }
+    header, a, li { display: flex; align-items: center }
+    header { justify-content: space-between; margin-bottom: 18px; gap: 16px }
+    h1 { margin: 0; font: 600 clamp(22px, 2.6vw, 34px)/1.2 "Segoe UI", system-ui, sans-serif; letter-spacing: -.035em }
+    a { gap: 8px; color: #fcd7aa; text-decoration: none; font-size: 14px; padding: 8px 0; white-space: nowrap }
+    a:hover, a:focus-visible { color: white; text-decoration: underline; text-underline-offset: 5px }
+    img { display: block; width: 100%; height: auto; border-radius: 14px; box-shadow: 0 17px 60px #0005 }
+    ol { list-style: none; margin: 17px 0 0; padding: 0; display: grid; grid-template-columns: repeat(4,1fr); gap: 12px }
+    li { gap: 13px; position: relative; padding: 16px 2px 0; font-weight: 500; font-size: clamp(13px, 1.3vw, 16px) }
+    li::before, li::after { content: ""; position: absolute; inset: 0 0 auto; height: 3px; border-radius: 4px; background: var(--tone); opacity: .22 }
+    li::after { opacity: 1; transform-origin: left; animation: progress 24s linear infinite; transform: scaleX(0) }
+    @keyframes progress { 25%,100% { transform: scaleX(1) } }
+    li:nth-child(2)::after { animation-name: second }
+    li:nth-child(3)::after { animation-name: third }
+    li:nth-child(4)::after { animation-name: fourth }
+    @keyframes second { 0%,25% { transform:scaleX(0) } 50%,100% { transform:scaleX(1) } }
+    @keyframes third { 0%,50% { transform:scaleX(0) } 75%,100% { transform:scaleX(1) } }
+    @keyframes fourth { 0%,75% { transform:scaleX(0) } 100% { transform:scaleX(1) } }
+    small { display: block; font-size: 11px; letter-spacing: .07em; color: #b4b5cb; font-variant-numeric: tabular-nums }
+    li svg { width: 27px; color: var(--tone); flex-shrink: 0 }
+    svg { fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round }
+    @media(max-width: 760px) {
+      ol { grid-template-columns: repeat(2, 1fr); row-gap: 20px }
+      li { padding-top: 10px; gap: 8px }
+      li svg { width: 22px }
+      a { font-size: 12px; gap: 4px }
+      img { border-radius: 9px }
+    }
+    @media(max-width: 440px) {
+      h1 { max-width: 158px; text-wrap: balance }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <h1>Một nếp gấp, ba thế giới</h1>
+      <a href="paper-plane-3-worlds.svg" target="_blank" rel="noopener">Mở SVG gốc
+        <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 13 13 3M4 3h9v9"/></svg>
+      </a>
+    </header>
+    <img src="paper-plane-3-worlds.svg" width="1280" height="720" alt="Cậu bé gấp máy bay giấy rồi phóng nó qua ba thế giới kỳ ảo trong vòng lặp 24 giây.">
+    <ol aria-label="Các cảnh trong phim">
+      <li style="--tone:#ffb476">
+        <svg viewBox="0 0 28 28" aria-hidden="true"><path d="M2 11 26 3 17 25 12 16 2 11ZM12 16 26 3M12 16l-2 7 5-3"/></svg>
+        <div><small>00 – 06 s</small>Đồi hoàng hôn</div>
+      </li>
+      <li style="--tone:#76e5ff">
+        <svg viewBox="0 0 28 28" aria-hidden="true"><path d="M6 20a5 5 0 0 1 0-10 7 7 0 0 1 14 2 4 4 0 0 1 2 8ZM7 24h8m4 0h2"/></svg>
+        <div><small>06 – 12 s</small>Quần đảo bay</div>
+      </li>
+      <li style="--tone:#ff83c6">
+        <svg viewBox="0 0 28 28" aria-hidden="true"><path d="M2 24h24M4 24V12l6-3v15m0-16 8-5v21m0-11h6v11M14 11v2m0 4v2"/></svg>
+        <div><small>12 – 18 s</small>Thành phố neon</div>
+      </li>
+      <li style="--tone:#b49bff">
+        <svg viewBox="0 0 28 28" aria-hidden="true"><circle cx="14" cy="14" r="9"/><path d="M5 15C-12 34 41 6 22 11M23 2v5m-2.5-2.5h5"/></svg>
+        <div><small>18 – 24 s</small>Dải ngân hà</div>
+      </li>
+    </ol>
+  </main>
+</body>
+</html>

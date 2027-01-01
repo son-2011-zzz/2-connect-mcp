@@ -1,0 +1,6 @@
+node_modules/
+dist/
+native/codex-gui-rs/target/
+*.log
+*.tgz
+.DS_Store

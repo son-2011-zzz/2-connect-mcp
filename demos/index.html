@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <title>2-connect-mcp — SVG Arena Gallery (Codex App vs Claude Code)</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 32px 20px 64px;
+      background: radial-gradient(ellipse at 50% 0%, #1d2038 0%, #0d0f1a 55%, #07080f 100%);
+      color: #f4f5fb;
+      font: 15px/1.55 "Segoe UI", system-ui, -apple-system, sans-serif;
+    }
+    .wrap { max-width: 1360px; margin: 0 auto; }
+    header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 32px;
+      padding-bottom: 20px;
+      border-bottom: 1px solid rgba(255,255,255,.1);
+    }
+    h1 { margin: 0; font-size: clamp(24px, 3vw, 36px); letter-spacing: -0.03em; }
+    .sub { color: #a7aec8; margin: 6px 0 0; font-size: 14px; }
+    .badge {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 6px 12px; border-radius: 999px;
+      background: rgba(118, 229, 255, .12); color: #8fe8ff;
+      border: 1px solid rgba(118, 229, 255, .28); font-size: 13px; font-weight: 600;
+    }
+    section { margin-bottom: 44px; }
+    .sec-head {
+      display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between;
+      gap: 10px; margin-bottom: 16px;
+    }
+    h2 { margin: 0; font-size: 21px; letter-spacing: -0.02em; }
+    .sec-meta { color: #9ea5c0; font-size: 13px; }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(460px, 1fr));
+      gap: 20px;
+    }
+    .card {
+      background: rgba(255,255,255,.035);
+      border: 1px solid rgba(255,255,255,.09);
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: 0 18px 48px rgba(0,0,0,.35);
+    }
+    .card-top {
+      display: flex; align-items: center; justify-content: space-between; gap: 12px;
+      padding: 13px 16px;
+      border-bottom: 1px solid rgba(255,255,255,.07);
+      background: rgba(255,255,255,.02);
+    }
+    .agent { font-weight: 600; font-size: 14px; display: flex; align-items: center; gap: 8px; }
+    .dot { width: 9px; height: 9px; border-radius: 50%; display: inline-block; }
+    .dot.codex { background: #6ee7b7; box-shadow: 0 0 10px #6ee7b7; }
+    .dot.claude { background: #fbbf24; box-shadow: 0 0 10px #fbbf24; }
+    .links { display: flex; gap: 12px; font-size: 13px; }
+    a { color: #9cdbff; text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .stage { background: #05060b; aspect-ratio: 16 / 9; overflow: hidden; }
+    .stage img { width: 100%; height: 100%; display: block; object-fit: contain; }
+    .card-foot {
+      padding: 11px 16px;
+      color: #a8afc9;
+      font-size: 12.5px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 8px;
+      border-top: 1px solid rgba(255,255,255,.06);
+    }
+    @media (max-width: 560px) {
+      .grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div>
+        <h1>2-connect-mcp — SVG Arena Gallery</h1>
+        <p class="sub">Toàn bộ tác phẩm SVG động (100% độc lập CSS + SMIL, không JS) tạo tự động qua vòng lặp test &amp; sửa lỗi v2.0 → v2.4</p>
+      </div>
+      <span class="badge">6 tác phẩm · 100% XML hợp lệ · GPT-6.3 Astra</span>
+    </header>
+
+    <section>
+      <div class="sec-head">
+        <h2>1. Một nếp gấp, ba thế giới (Paper Plane Across 3 Worlds)</h2>
+        <span class="sec-meta">Vòng lặp 24s · Cậu bé gấp máy bay → Quần đảo bay → Thành phố neon → Dải ngân hà</span>
+      </div>
+      <div class="grid">
+        <article class="card">
+          <div class="card-top">
+            <span class="agent"><span class="dot codex"></span>Codex App · gpt-6.3-astra</span>
+            <div class="links">
+              <a href="paper-plane-3-worlds/index.html" target="_blank">Preview</a>
+              <a href="paper-plane-3-worlds/paper-plane-3-worlds.svg" target="_blank">SVG gốc</a>
+            </div>
+          </div>
+          <div class="stage"><img src="paper-plane-3-worlds/paper-plane-3-worlds.svg" alt="Paper Plane 3 Worlds - Codex App"></div>
+          <div class="card-foot"><span>503.3 KiB · 5.565 phần tử · 229 thẻ SMIL</span><span>~13p 40s · 0 retry</span></div>
+        </article>
+        <article class="card">
+          <div class="card-top">
+            <span class="agent"><span class="dot claude"></span>Claude Code · omniai/gpt-6.3-astra</span>
+            <div class="links">
+              <a href="paper-plane-3-worlds-claude/index.html" target="_blank">Preview</a>
+              <a href="paper-plane-3-worlds-claude/paper-plane-3-worlds.svg" target="_blank">SVG gốc</a>
+            </div>
+          </div>
+          <div class="stage"><img src="paper-plane-3-worlds-claude/paper-plane-3-worlds.svg" alt="Paper Plane 3 Worlds - Claude Code"></div>
+          <div class="card-foot"><span>494.4 KiB · 4.314 phần tử · 97 thẻ SMIL</span><span>~14p 49s · 1 retry</span></div>
+        </article>
+      </div>
+    </section>
+
+    <section>
+      <div class="sec-head">
+        <h2>2. Chú mèo câu sao trên vầng trăng khuyết (Cat Fishing Stars)</h2>
+        <span class="sec-meta">Vòng lặp 16s · Dual-Agent Arena v2.1 · Tự phục hồi Auto-Retry</span>
+      </div>
+      <div class="grid">
+        <article class="card">
+          <div class="card-top">
+            <span class="agent"><span class="dot codex"></span>Codex App · gpt-6.3-astra</span>
+            <div class="links">
+              <a href="cat-fishing-stars-codex/index.html" target="_blank">Preview</a>
+              <a href="cat-fishing-stars-codex/cat-fishing-stars.svg" target="_blank">SVG gốc</a>
+            </div>
+          </div>
+          <div class="stage"><img src="cat-fishing-stars-codex/cat-fishing-stars.svg" alt="Cat Fishing Stars - Codex App"></div>
+          <div class="card-foot"><span>368.4 KiB · 4.050 phần tử · 275 thẻ SMIL</span><span>6p 45s · 0 retry</span></div>
+        </article>
+        <article class="card">
+          <div class="card-top">
+            <span class="agent"><span class="dot claude"></span>Claude Code · omniai/gpt-6.3-astra</span>
+            <div class="links">
+              <a href="cat-fishing-stars-claude/index.html" target="_blank">Preview</a>
+              <a href="cat-fishing-stars-claude/cat-fishing-stars.svg" target="_blank">SVG gốc</a>
+            </div>
+          </div>
+          <div class="stage"><img src="cat-fishing-stars-claude/cat-fishing-stars.svg" alt="Cat Fishing Stars - Claude Code"></div>
+          <div class="card-foot"><span>302.5 KiB · 2.947 phần tử · 274 thẻ SMIL</span><span>16p 05s · 1 Auto-Retry</span></div>
+        </article>
+      </div>
+    </section>
+
+    <section>
+      <div class="sec-head">
+        <h2>3. Hải đăng giữa bão tố &amp; Đêm cực quang + Đồng hồ Thiên văn Cơ khí</h2>
+        <span class="sec-meta">Vòng lặp 12s · Round 2 (kèm chỉnh sửa đa lượt thêm thuyền buồm) &amp; Round 3</span>
+      </div>
+      <div class="grid">
+        <article class="card">
+          <div class="card-top">
+            <span class="agent"><span class="dot codex"></span>Codex App · Hải đăng &amp; Cực quang (2 lượt)</span>
+            <div class="links">
+              <a href="lighthouse-aurora-codex/index.html" target="_blank">Preview</a>
+              <a href="lighthouse-aurora-codex/lighthouse-aurora.svg" target="_blank">SVG gốc</a>
+            </div>
+          </div>
+          <div class="stage"><img src="lighthouse-aurora-codex/lighthouse-aurora.svg" alt="Lighthouse Aurora - Codex App"></div>
+          <div class="card-foot"><span>106.4 KiB · 1.830 phần tử · 27 thẻ SMIL</span><span>3p 29s + 35.8s lượt 2</span></div>
+        </article>
+        <article class="card">
+          <div class="card-top">
+            <span class="agent"><span class="dot codex"></span>Codex App · Đồng hồ Thiên văn Cơ khí</span>
+            <div class="links">
+              <a href="celestial-orrery-codex/index.html" target="_blank">Preview</a>
+              <a href="celestial-orrery-codex/celestial-orrery.svg" target="_blank">SVG gốc</a>
+            </div>
+          </div>
+          <div class="stage"><img src="celestial-orrery-codex/celestial-orrery.svg" alt="Celestial Orrery - Codex App"></div>
+          <div class="card-foot"><span>100.8 KiB · 1.674 phần tử · 9 thẻ SMIL</span><span>2p 42s · 0 retry</span></div>
+        </article>
+      </div>
+    </section>
+  </div>
+</body>
+</html>

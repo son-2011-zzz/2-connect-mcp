@@ -1,0 +1,41 @@
+{
+  "name": "2-connect-mcp",
+  "version": "3.2.0",
+  "description": "Hybrid Rust Daemon + TypeScript MCP bridge allowing Antigravity and other agents to orchestrate Official Codex Desktop App, Codex App-Server RPC, and Claude Code two-way.",
+  "type": "module",
+  "main": "dist/index.js",
+  "bin": {
+    "2-connect-mcp": "dist/index.js",
+    "2-connect-watch": "dist/wait-trigger.js",
+    "2-connect-install-skill": "scripts/install-skill.mjs"
+  },
+  "files": [
+    "dist/",
+    "native/codex-gui-rs/Cargo.toml",
+    "native/codex-gui-rs/src/",
+    ".agents/skills/2-connect-mcp/",
+    "scripts/install-skill.mjs",
+    "scripts/smoke-test.mjs",
+    "README.md",
+    "AGENTS.md"
+  ],
+  "scripts": {
+    "build": "tsc",
+    "build:rust": "powershell -NoProfile -Command \"$env:PATH='$env:USERPROFILE\\.cargo\\bin;'+$env:PATH; Set-Location native\\codex-gui-rs; cargo build --release; if ($LASTEXITCODE -eq 0) { Copy-Item target\\release\\codex-gui-helper.exe ..\\..\\dist\\codex-gui-helper.exe -Force }\"",
+    "build:all": "npm run build && npm run build:rust",
+    "install:skill": "node scripts/install-skill.mjs",
+    "pack:check": "npm pack --dry-run",
+    "start": "node dist/index.js",
+    "start:chatgpt": "node dist/index.js --role chatgpt",
+    "watch:trigger": "node dist/wait-trigger.js",
+    "test:smoke": "node scripts/smoke-test.mjs"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.12.0",
+    "zod": "^3.25.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "typescript": "^5.8.0"
+  }
+}

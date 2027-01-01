@@ -1,0 +1,252 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Người Dưng — Qwen-SVG Music Film (94 BPM · Bm)</title>
+  <link rel="stylesheet" href="./cinema.css" />
+</head>
+<body>
+  <main class="cinema-shell">
+    <header class="cinema-header">
+      <div class="title-block">
+        <h1>Người Dưng · Qwen-SVG Music Film</h1>
+        <p>Phối hợp đa agent qua 2-connect-mcp v3.2 (Official Codex 6.1-Sol CodeImage/CodeVideo/CodeAudio + Web Audio Cinema Player)</p>
+      </div>
+      <div class="meta-badges">
+        <span class="badge beat-badge" id="beat-badge">94 BPM · Ô 1 · Phách 1</span>
+        <span class="badge" id="audio-source-badge">CodeAudio: Bm Synth</span>
+      </div>
+    </header>
+
+    <section class="stage-wrap" id="stage-wrap">
+      <div id="svg-stage"></div>
+      <div class="play-overlay" id="play-overlay">
+        <div class="big-play-btn" aria-label="Phát phim và nhạc">▶</div>
+        <div class="play-hint">Nhấn để phát phim SVG + nhạc đồng bộ 94 BPM (Giọng Si thứ · Bm)</div>
+      </div>
+    </section>
+
+    <section class="controls-panel">
+      <div class="timeline-row">
+        <input id="scrubber" class="scrubber" type="range" min="0" max="30.638" step="0.01" value="0" aria-label="Tua thời gian phim" />
+        <div class="act-buttons" id="act-buttons">
+          <button class="act-btn active" data-act="1" data-start="0"><strong>Hồi I · Lối Cũ</strong>00:00 – 07:66</button>
+          <button class="act-btn" data-act="2" data-start="7.6595"><strong>Hồi II · Mây Trôi</strong>07:66 – 15:32</button>
+          <button class="act-btn" data-act="3" data-start="15.319"><strong>Hồi III · Người Dưng</strong>15:32 – 22:98</button>
+          <button class="act-btn" data-act="4" data-start="22.9785"><strong>Hồi IV · Bình Yên</strong>22:98 – 30:64</button>
+        </div>
+      </div>
+
+      <div class="toolbar">
+        <div class="btn-group">
+          <button class="btn primary" id="btn-play">▶ Phát</button>
+          <button class="btn" id="btn-restart">↺ Đầu phim</button>
+          <label class="btn" for="mp3-input">🎵 Chọn MP3 Người Dưng</label>
+          <input id="mp3-input" type="file" accept="audio/*" hidden />
+          <button class="btn" id="btn-synth" style="display:none">🎹 Về nhạc CodeAudio</button>
+          <button class="btn" id="btn-fullscreen">⛶ Toàn màn hình</button>
+        </div>
+        <div class="sliders">
+          <label>Âm lượng <input id="vol-slider" type="range" min="0" max="1" step="0.02" value="0.85" /></label>
+          <label>Tiếng mưa <input id="rain-slider" type="range" min="0" max="1.4" step="0.05" value="0.85" /></label>
+        </div>
+      </div>
+
+      <div class="wave-row">
+        <canvas id="waveform" width="760" height="72"></canvas>
+        <div class="time-readout" id="time-readout">00.00s / 30.64s</div>
+      </div>
+    </section>
+  </main>
+
+  <script type="module">
+    import { CinemaAudioEngine, FILM_DURATION } from "./code-audio-engine.js";
+
+    const stage = document.getElementById("svg-stage");
+    const stageWrap = document.getElementById("stage-wrap");
+    const overlay = document.getElementById("play-overlay");
+    const scrubber = document.getElementById("scrubber");
+    const btnPlay = document.getElementById("btn-play");
+    const btnRestart = document.getElementById("btn-restart");
+    const btnSynth = document.getElementById("btn-synth");
+    const btnFullscreen = document.getElementById("btn-fullscreen");
+    const mp3Input = document.getElementById("mp3-input");
+    const volSlider = document.getElementById("vol-slider");
+    const rainSlider = document.getElementById("rain-slider");
+    const beatBadge = document.getElementById("beat-badge");
+    const audioSourceBadge = document.getElementById("audio-source-badge");
+    const timeReadout = document.getElementById("time-readout");
+    const actButtons = [...document.querySelectorAll(".act-btn")];
+    const waveCanvas = document.getElementById("waveform");
+    const waveCtx = waveCanvas.getContext("2d");
+
+    const audio = new CinemaAudioEngine();
+    let svgRoot = null;
+    let isPlaying = false;
+    let isScrubbing = false;
+    const fftBins = new Uint8Array(128);
+
+    function getSvgAnimations() {
+      if (!svgRoot) return [];
+      try {
+        return svgRoot.getAnimations({ subtree: true });
+      } catch {
+        return document.getAnimations().filter((a) => {
+          const target = a.effect?.target;
+          return target && svgRoot.contains(target);
+        });
+      }
+    }
+
+    function syncSvgTime(sec, playState) {
+      const anims = getSvgAnimations();
+      const ms = Math.max(0, sec * 1000);
+      for (const a of anims) {
+        try {
+          a.currentTime = ms;
+          if (playState) a.play();
+          else a.pause();
+        } catch {
+          // ignore
+        }
+      }
+    }
+
+    async function mountSvgFilm() {
+      try {
+        const res = await fetch("./nguoi-dung-film.svg");
+        if (!res.ok) throw new Error("HTTP " + res.status);
+        const text = await res.text();
+        stage.innerHTML = text;
+        svgRoot = stage.querySelector("svg");
+        const parsed = audio.loadScoreFromSvg(svgRoot);
+        audioSourceBadge.textContent = `CodeAudio: ${parsed.cosines.length} cosine · ${parsed.bands.length} band`;
+        syncSvgTime(0, false);
+      } catch {
+        // Graceful fallback when opened directly via file://
+        stage.innerHTML = '<object type="image/svg+xml" data="./nguoi-dung-film.svg" aria-label="Người Dưng SVG Film"></object>';
+        audioSourceBadge.textContent = "CodeAudio: Bm Synth (file:// mode)";
+      }
+    }
+
+    function togglePlay() {
+      if (isPlaying) {
+        isPlaying = false;
+        audio.pause();
+        syncSvgTime(audio.getCurrentTime(), false);
+        btnPlay.textContent = "▶ Phát";
+      } else {
+        isPlaying = true;
+        overlay.classList.add("hidden");
+        const cur = Number(scrubber.value) || 0;
+        audio.play(cur);
+        syncSvgTime(cur, true);
+        btnPlay.textContent = "⏸ Tạm dừng";
+      }
+    }
+
+    function seekTo(sec) {
+      const clamped = Math.max(0, Math.min(FILM_DURATION - 0.01, sec));
+      scrubber.value = clamped.toFixed(2);
+      audio.seek(clamped);
+      syncSvgTime(clamped, isPlaying);
+    }
+
+    overlay.addEventListener("click", togglePlay);
+    btnPlay.addEventListener("click", togglePlay);
+    btnRestart.addEventListener("click", () => {
+      seekTo(0);
+      if (!isPlaying) togglePlay();
+    });
+
+    scrubber.addEventListener("input", () => {
+      isScrubbing = true;
+      seekTo(Number(scrubber.value));
+    });
+    scrubber.addEventListener("change", () => {
+      isScrubbing = false;
+    });
+
+    for (const btn of actButtons) {
+      btn.addEventListener("click", () => {
+        const t = Number(btn.dataset.start) || 0;
+        seekTo(t);
+        if (!isPlaying) togglePlay();
+      });
+    }
+
+    volSlider.addEventListener("input", () => audio.setVolume(Number(volSlider.value)));
+    rainSlider.addEventListener("input", () => audio.setRainLevel(Number(rainSlider.value)));
+
+    mp3Input.addEventListener("change", () => {
+      const file = mp3Input.files?.[0];
+      if (!file) return;
+      const name = audio.loadCustomAudioFile(file);
+      audioSourceBadge.textContent = `MP3: ${name.slice(0, 26)}`;
+      btnSynth.style.display = "";
+      isPlaying = false;
+      togglePlay();
+    });
+
+    btnSynth.addEventListener("click", () => {
+      audio.useBuiltInSynth();
+      audioSourceBadge.textContent = `CodeAudio: ${audio.score.cosines.length} cosine · ${audio.score.bands.length} band`;
+      btnSynth.style.display = "none";
+    });
+
+    btnFullscreen.addEventListener("click", () => {
+      if (!document.fullscreenElement) stageWrap.requestFullscreen?.();
+      else document.exitFullscreen?.();
+    });
+
+    window.addEventListener("keydown", (e) => {
+      if (e.target && ["INPUT", "TEXTAREA"].includes(e.target.tagName)) return;
+      if (e.code === "Space") { e.preventDefault(); togglePlay(); }
+      else if (e.key === "r" || e.key === "R") { seekTo(0); }
+      else if (["1", "2", "3", "4"].includes(e.key)) {
+        const idx = Number(e.key) - 1;
+        const t = Number(actButtons[idx]?.dataset.start) || 0;
+        seekTo(t);
+      }
+    });
+
+    function renderLoop() {
+      const info = audio.getBeatInfo();
+      const bassEnergy = isPlaying ? audio.getAnalyserData(fftBins) : 0;
+      const energy = isPlaying ? Math.min(1, Math.max(info.pulse * 0.72, bassEnergy * 1.15)) : 0;
+      document.documentElement.style.setProperty("--beat-energy", energy.toFixed(3));
+
+      if (!isScrubbing && isPlaying) {
+        scrubber.value = info.t.toFixed(2);
+      }
+      timeReadout.textContent = `${info.t.toFixed(2).padStart(5, "0")}s / ${FILM_DURATION.toFixed(2)}s`;
+      beatBadge.textContent = `94 BPM · Ô ${info.barIndex} · Phách ${info.beatInBar}`;
+
+      for (const b of actButtons) {
+        b.classList.toggle("active", Number(b.dataset.act) === info.act.id);
+      }
+
+      // Draw live waveform bars
+      const w = waveCanvas.width;
+      const h = waveCanvas.height;
+      waveCtx.clearRect(0, 0, w, h);
+      const bars = 48;
+      const gap = w / bars;
+      for (let i = 0; i < bars; i++) {
+        const bin = fftBins[Math.min(fftBins.length - 1, i)] / 255;
+        const fallback = isPlaying ? (0.12 + 0.32 * info.pulse * (0.4 + 0.6 * Math.sin(i * 0.55 + info.t * 4))) : 0.08;
+        const mag = Math.max(bin, fallback);
+        const bh = Math.max(4, mag * (h - 10));
+        waveCtx.fillStyle = info.act.id === 3 ? "rgba(131, 196, 212, 0.78)" : "rgba(240, 188, 114, 0.78)";
+        waveCtx.fillRect(i * gap + 3, (h - bh) / 2, Math.max(3, gap - 6), bh);
+      }
+
+      requestAnimationFrame(renderLoop);
+    }
+
+    await mountSvgFilm();
+    renderLoop();
+  </script>
+</body>
+</html>

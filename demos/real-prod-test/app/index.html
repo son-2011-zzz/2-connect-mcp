@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#111019" />
+    <meta name="description" content="Một không gian nhỏ để tập trung. 25 phút làm việc, 5 phút nghỉ ngơi." />
+    <title>Pomodoro Focus Studio</title>
+    <link rel="stylesheet" href="./style.css" />
+    <script type="module" src="./app.js"></script>
+  </head>
+  <body>
+    <div class="ambient ambient-one" aria-hidden="true"></div>
+    <div class="ambient ambient-two" aria-hidden="true"></div>
+    <div class="studio">
+      <header class="topbar">
+        <a class="brand" href="./index.html" aria-label="Pomodoro Focus Studio, trang chủ">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 32 32" fill="none"><path d="M16 4v8M16 20v8M4 16h8M20 16h8M7.5 7.5l5.7 5.7M18.8 18.8l5.7 5.7M7.5 24.5l5.7-5.7M18.8 13.2l5.7-5.7" stroke="currentColor" stroke-width="3.5" stroke-linecap="round"/></svg>
+          </span>
+          <span>pomodoro<span class="brand-subtitle">FOCUS STUDIO</span></span>
+        </a>
+        <span class="topbar-note"><span class="status-dot"></span> Mỗi lần một việc.</span>
+      </header>
+
+      <main>
+        <div class="page-heading">
+          <div>
+            <p class="eyebrow">ÍT XAO NHÃNG. NHIỀU KHOẢNG TRỐNG.</p>
+            <h1>Dành chỗ cho <span>sự tập trung.</span></h1>
+            <p class="intro">Một việc quan trọng. Một khoảng thời gian trọn vẹn.</p>
+          </div>
+          <div class="session-summary" aria-label="Số phiên đã hoàn thành">
+            <span class="summary-icon" aria-hidden="true">✦</span>
+            <span><strong id="summary-count">0</strong> phiên hoàn thành</span>
+          </div>
+        </div>
+
+        <div class="workspace">
+          <section class="glass timer-card" aria-label="Đồng hồ Pomodoro">
+            <div class="timer-topline">
+              <div class="mode-switch" aria-label="Giai đoạn hiện tại">
+                <span id="work-mode" class="mode-label active" aria-current="step">Tập trung</span>
+                <span id="break-mode" class="mode-label">Nghỉ ngơi</span>
+              </div>
+              <span class="cycle-tag">25 / 5</span>
+            </div>
+
+            <div class="timer-orbit">
+              <svg class="timer-ring" viewBox="0 0 360 360" aria-hidden="true">
+                <defs><linearGradient id="ring-gradient" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#e2d9ff"/><stop offset="1" stop-color="#9c82e9"/></linearGradient></defs>
+                <circle class="ring-track" cx="180" cy="180" r="152" />
+                <circle id="ring-progress" class="ring-progress" cx="180" cy="180" r="152" />
+              </svg>
+              <div class="timer-center">
+                <span id="phase-label" class="timer-caption">THỜI GIAN TẬP TRUNG</span>
+                <div id="clock" class="clock" role="timer" aria-live="off" aria-label="Còn 25 phút 0 giây">25:00</div>
+                <span id="timer-status" class="timer-status">Sẵn sàng khi bạn sẵn sàng</span>
+              </div>
+            </div>
+
+            <div class="timer-actions">
+              <button id="start-button" class="button button-primary" type="button" aria-keyshortcuts="Space">
+                <svg viewBox="0 0 20 20" aria-hidden="true"><path d="m7 4 9 6-9 6V4Z" fill="currentColor"/></svg>
+                <span id="start-label">Bắt đầu</span>
+              </button>
+              <button id="pause-button" class="button button-secondary" type="button" aria-keyshortcuts="Space" disabled>
+                <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M6 5v10M14 5v10" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg>
+                Tạm dừng
+              </button>
+              <button id="reset-button" class="button button-reset" type="button" aria-keyshortcuts="R">
+                <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4 8a6.2 6.2 0 1 1 .8 6.5M4 3v5h5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                Đặt lại
+              </button>
+            </div>
+            <div class="timer-bottomline"><span><span class="live-dot"></span><span id="session-label">Phiên tập trung 01</span></span><span>Từng phút đều có ý nghĩa.</span></div>
+          </section>
+
+          <aside class="side-panel" aria-label="Không gian tập trung">
+            <section class="glass rhythm-card">
+              <p class="eyebrow">MỘT NHỊP ĐIỆU NHẸ NHÀNG</p>
+              <h2>Làm việc. Nghỉ ngơi.<br />Lặp lại.</h2>
+              <ol class="rhythm-list">
+                <li id="work-step" class="rhythm-step current">
+                  <span class="step-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none"><path d="m13 3-8 11h6l-1 7 9-12h-7l1-6Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>
+                  </span>
+                  <span><strong>Tập trung sâu</strong><small>Chỉ một việc, hết mình với nó.</small></span>
+                  <span class="step-duration">25<span>phút</span></span>
+                </li>
+                <li id="break-step" class="rhythm-step">
+                  <span class="step-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none"><path d="M4 9h12v7a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4V9Zm12 1h2a3 3 0 1 1 0 6h-2M7 3v3m5-3v3" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                  </span>
+                  <span><strong>Nạp lại năng lượng</strong><small>Thả lỏng mắt và hít thở sâu.</small></span>
+                  <span class="step-duration">5<span>phút</span></span>
+                </li>
+              </ol>
+              <p class="auto-note"><span aria-hidden="true">↻</span> Tự động chuyển sang giai đoạn tiếp theo.</p>
+            </section>
+
+            <section class="glass intention-card">
+              <span class="intention-spark" aria-hidden="true">✧</span>
+              <label for="intention">Điều quan trọng lúc này</label>
+              <input id="intention" type="text" placeholder="Bạn muốn hoàn thành điều gì?" maxlength="120" autocomplete="off" />
+              <p>Ghi một điều nhỏ. Bắt đầu từ đó.</p>
+            </section>
+
+            <div class="progress-note">
+              <div class="session-dots" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+              <p id="encouragement">Mọi tiến bộ đều bắt đầu từ một phiên.</p>
+            </div>
+          </aside>
+        </div>
+      </main>
+
+      <footer class="footer"><span>Chậm lại một chút. Tiến xa hơn một chút.</span><span class="keyboard-hint"><kbd>Space</kbd> bắt đầu / tạm dừng <span class="shortcut-divider">·</span> <kbd>R</kbd> đặt lại</span></footer>
+      <p id="announcement" class="visually-hidden" role="status" aria-live="polite"></p>
+      <noscript><p class="noscript">Hãy bật JavaScript để sử dụng đồng hồ Pomodoro.</p></noscript>
+    </div>
+  </body>
+</html>

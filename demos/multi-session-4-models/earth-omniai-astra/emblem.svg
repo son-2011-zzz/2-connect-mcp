@@ -1,0 +1,108 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" role="img" aria-labelledby="title desc">
+  <title id="title">Tinh Thể Ngọc Lục Bảo</title>
+  <desc id="desc">Khối ngọc đa diện lơ lửng trên những đường địa mạch tỏa sáng. Vòng ký tự cổ xoay chậm quanh tinh thể.</desc>
+  <defs>
+    <radialGradient id="night">
+      <stop stop-color="#09624c"/><stop offset=".72" stop-color="#052720"/>
+      <stop offset="1" stop-color="#021310"/>
+    </radialGradient>
+    <radialGradient id="aura">
+      <stop stop-color="#cbff9a"/><stop offset=".43" stop-color="#23ffad" stop-opacity=".58"/>
+      <stop offset="1" stop-color="#00e58d" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="heart" x2=".24" y2="1">
+      <stop stop-color="#f3ffbe"/><stop offset=".28" stop-color="#72ffc1"/>
+      <stop offset=".7" stop-color="#06c782"/><stop offset="1" stop-color="#006850"/>
+    </linearGradient>
+    <linearGradient id="edge" x2="0" y2="1">
+      <stop stop-color="#17ffc3"/><stop offset=".55" stop-color="#037960"/>
+      <stop offset="1" stop-color="#023737"/>
+    </linearGradient>
+    <filter id="blur" x="-60%" y="-60%" width="220%" height="220%">
+      <feGaussianBlur stdDeviation="8"/>
+    </filter>
+    <path id="gem" d="M200 60 275 134 258 244 200 301 142 244 125 134Z"/>
+    <path id="star" d="M0-16 2-3 11 0 2 3 0 16-2 3-11 0-2-3Z" fill="#f3ffcc"/>
+    <g id="vein" fill="none" stroke-linejoin="round">
+      <path d="M200 314 164 324 127 315 98 320 71 306M164 324 142 341 119 345M127 315 112 296 83 286"/>
+      <path d="M184 311 157 304 150 291 106 278 99 256M157 304 131 301"/>
+      <circle cx="98" cy="320" r="3"/><circle cx="106" cy="278" r="2"/>
+    </g>
+    <g id="roots"><use href="#vein"/><use href="#vein" transform="translate(400 0) scale(-1 1)"/></g>
+    <g id="rune-sector" transform="translate(200 39)">
+      <path d="M0 7V-7M-5-2 0-7 5-2M-4 2 0-2 4 2"/>
+      <path transform="rotate(15 0 161)" d="M-4 7V-7L4-3-4 1 5 7"/>
+      <path transform="rotate(30 0 161)" d="M0-7 5 0 0 7-5 0ZM0-3V3"/>
+      <path transform="rotate(45 0 161)" d="M0 7V-7M-5-6 0 0 5-6M-4 6 0 2 4 6"/>
+      <path transform="rotate(7.5 0 161)" d="M0-1V1" stroke-width="2.6"/>
+      <path transform="rotate(37.5 0 161)" d="M0-1V1" stroke-width="2.6"/>
+    </g>
+  </defs>
+  <circle cx="200" cy="200" r="191" fill="url(#night)" stroke="#82d3a2" stroke-width="2"/>
+  <g fill="none" stroke="#9cdfa4">
+    <circle cx="200" cy="200" r="184" stroke-opacity=".55"/>
+    <circle cx="200" cy="200" r="177" stroke-dasharray="1 10.121" stroke-width="4"/>
+    <path d="M70 247A139 139 0 1 1 330 247" stroke-opacity=".35"/>
+    <path d="M54 200 200 42 346 200 200 358Z" stroke-opacity=".24"/>
+  </g>
+  <ellipse cx="200" cy="187" rx="157" ry="174" fill="url(#aura)">
+    <animate attributeName="opacity" values=".45;1;.45" dur="6s" repeatCount="indefinite"/>
+  </ellipse>
+  <ellipse cx="200" cy="314" rx="109" ry="31" fill="url(#aura)"/>
+  <ellipse cx="200" cy="314" rx="68" ry="14" fill="none" stroke="#bcffad">
+    <animate attributeName="rx" values="38;106;38" dur="6s" repeatCount="indefinite"/>
+    <animate attributeName="opacity" values=".95;.12;.95" dur="6s" repeatCount="indefinite"/>
+  </ellipse>
+  <use href="#roots" stroke="#38cb98" stroke-width="1.5"/>
+  <use href="#roots" stroke="#eeffad" stroke-width="2" stroke-dasharray="14 66">
+    <animate attributeName="stroke-dashoffset" from="0" to="-160" dur="6s" repeatCount="indefinite"/>
+  </use>
+  <g>
+    <animateTransform attributeName="transform" type="translate" values="0 5;0 -7;0 5" dur="6s"
+      calcMode="spline" keyTimes="0;.5;1" keySplines=".4 0 .6 1;.4 0 .6 1" repeatCount="indefinite"/>
+    <use href="#gem" fill="#25ffab" stroke="#25ffab" stroke-width="9" filter="url(#blur)"/>
+    <use href="#gem" fill="url(#edge)"/>
+    <path fill="#51edac" d="M125 134 200 60 166 147Z"/>
+    <path fill="#d2ffaf" d="M200 60 166 147 200 121Z"/>
+    <path fill="#15d697" d="M200 60 200 121 239 147Z"/>
+    <path fill="#008666" d="M200 60 239 147 275 134Z"/>
+    <path fill="#02aa79" d="M125 134 166 147 172 230 142 244Z"/>
+    <path fill="#71ffd1" d="M125 134 146 162 142 244Z"/>
+    <path fill="url(#heart)" d="M166 147 200 121 239 147 228 230 200 254 172 230Z"/>
+    <path fill="#007a56" opacity=".55" d="M239 147 200 254 228 230Z"/>
+    <path fill="#aaffb6" opacity=".48" d="M166 147 200 121 172 230Z"/>
+    <path fill="#00c48c" d="M275 134 258 244 252 173Z"/>
+    <path fill="#005345" d="M142 244 172 230 200 301Z"/>
+    <path fill="#39ffac" d="M172 230 200 254 200 301Z"/>
+    <path fill="#048062" d="M200 254 228 230 200 301Z"/>
+    <path fill="#02d897" d="M228 230 258 244 200 301Z"/>
+    <g fill="none" stroke="#cdffce" stroke-linejoin="round">
+      <use href="#gem" stroke-width="2"/>
+      <path d="M125 134 166 147 200 121 239 147 275 134M142 244 172 230 200 254 228 230 258 244"/>
+      <path d="M200 60 166 147 172 230 200 301 228 230 239 147Z" stroke-opacity=".65"/>
+    </g>
+    <use href="#star" x="166" y="147">
+      <animate attributeName="opacity" values=".2;1;.2;.6;.2" dur="6s" repeatCount="indefinite"/>
+    </use>
+  </g>
+  <g fill="#caff9e">
+    <use href="#star" x="305" y="171"/><use href="#star" x="93" y="217"/>
+    <circle cx="116" cy="107" r="2"/><circle cx="292" cy="240" r="3"/>
+    <circle cx="311" cy="197" r="1.5"/><circle cx="85" cy="164" r="2.5"/>
+    <animate attributeName="opacity" values=".95;.32;.95" dur="6s" repeatCount="indefinite"/>
+  </g>
+  <g id="rune-ring" fill="none" stroke="#e1ffab" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+    <circle cx="200" cy="200" r="161" stroke="#042a23" stroke-width="22" opacity=".87"/>
+    <circle cx="200" cy="200" r="150" stroke-width=".8" opacity=".5"/>
+    <circle cx="200" cy="200" r="172" stroke-width=".8" opacity=".5"/>
+    <g>
+      <animateTransform attributeName="transform" type="rotate" from="0 200 200" to="60 200 200" dur="6s" repeatCount="indefinite"/>
+      <use href="#rune-sector"/>
+      <use href="#rune-sector" transform="rotate(60 200 200)"/>
+      <use href="#rune-sector" transform="rotate(120 200 200)"/>
+      <use href="#rune-sector" transform="rotate(180 200 200)"/>
+      <use href="#rune-sector" transform="rotate(240 200 200)"/>
+      <use href="#rune-sector" transform="rotate(300 200 200)"/>
+    </g>
+  </g>
+</svg>
